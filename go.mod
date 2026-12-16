@@ -1,6 +1,6 @@
 module github.com/duynhlab/analytics-service
 
-go 1.27.2
+go 1.27.5
 
 require (
 	github.com/ClickHouse/ch-go v0.74.0

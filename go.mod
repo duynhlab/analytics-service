@@ -11,7 +11,7 @@ require (
 	github.com/duynhlab/pkg/logger/slogx v0.4.0
 	github.com/duynhlab/pkg/obsx v0.49.0
 	github.com/gin-gonic/gin v1.12.0
-	github.com/golang-jwt/jwt/v5 v5.3.1
+	github.com/golang-jwt/jwt/v5 v5.4.0
 	go.opentelemetry.io/otel v1.47.0
 	go.opentelemetry.io/otel/metric v1.47.0
 	go.opentelemetry.io/otel/sdk v1.47.0

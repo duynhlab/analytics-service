@@ -84,8 +84,8 @@ owns no data.
   No SQL, parameters, driver error text or customer identifiers reach logs,
   spans or metrics.
 - **Query budgets are server-side and client-side.** Every query carries
-  `max_execution_time 2`, `max_memory_usage 512MiB`, `max_threads 2`,
-  `max_result_rows 1000` and a 2 s context; the overview has a 5 s budget.
+  `max_execution_time 5`, `max_memory_usage 512MiB`, `max_threads 2`,
+  `max_result_rows 1000` and a 5 s context; the overview has a 10 s budget.
   Exceeded limits fail the whole response, never a partial aggregate.
 - **Shutdown ordering is load-bearing:** HTTP drain → sampler join → pool
   close → `process.stopped` → telemetry flush, each step with its own bounded

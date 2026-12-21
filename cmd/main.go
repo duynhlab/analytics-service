@@ -100,7 +100,7 @@ func bootstrap(ctx context.Context, cfg config.Config, cleanups *cleanupStack) (
 		return nil, nil, errors.New("staff verifier initialization failed")
 	}
 	gin.SetMode(gin.ReleaseMode)
-	server := &http.Server{Addr: cfg.Listen, Handler: web.New(service, verifier, logger.Slog()), ReadHeaderTimeout: 2 * time.Second, ReadTimeout: 5 * time.Second, WriteTimeout: 7 * time.Second, IdleTimeout: 30 * time.Second, MaxHeaderBytes: 16 << 10}
+	server := &http.Server{Addr: cfg.Listen, Handler: web.New(service, verifier, logger.Slog()), ReadHeaderTimeout: 2 * time.Second, ReadTimeout: 5 * time.Second, WriteTimeout: 12 * time.Second, IdleTimeout: 30 * time.Second, MaxHeaderBytes: 16 << 10}
 	listener, err := (&net.ListenConfig{}).Listen(ctx, "tcp", cfg.Listen)
 	if err != nil {
 		return nil, nil, errors.New("HTTP listener failed")

@@ -70,8 +70,8 @@ history, reports or images.
   views; a background sampler also measures it every 30 s for the idle-portal
   gauges. Age ≤120 s is healthy, >120 s to ≤300 s is `stale=true`, beyond that
   or unknown is `503 ANALYTICS_UNAVAILABLE`.
-- Every query carries server-side limits (2 s, 512 MiB, 2 threads, 1000 rows)
-  and a 2 s client context; the overview has a 5 s budget. Exceeded limits fail
+- Every query carries server-side limits (5 s, 512 MiB, 2 threads, 1000 rows)
+  and a 5 s client context; the overview has a 10 s budget. Exceeded limits fail
   the whole response.
 - Shutdown drains HTTP, joins the sampler, closes ClickHouse, logs
   `process.stopped` and flushes telemetry, each step with its own bounded

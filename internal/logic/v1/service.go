@@ -35,7 +35,7 @@ func (s *Service) Overview(ctx context.Context, filters domain.Filters) (respons
 	if err := filters.Validate(); err != nil {
 		return domain.Overview{}, err
 	}
-	ctx, cancel := context.WithTimeout(ctx, 5*time.Second)
+	ctx, cancel := context.WithTimeout(ctx, 10*time.Second)
 	defer cancel()
 	ctx, span := obsx.StartSpan(ctx, "github.com/duynhlab/analytics-service/internal/logic/v1", "analytics.overview")
 	defer func() {

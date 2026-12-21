@@ -59,7 +59,7 @@ func load(get func(string) string) (Config, error) {
 	cfg.ClickHouse = &clickhouse.Options{
 		Addr: []string{addr}, Protocol: clickhouse.Native,
 		Auth:        clickhouse.Auth{Database: "analytics", Username: user, Password: password},
-		DialTimeout: time.Second, ReadTimeout: 2 * time.Second,
+		DialTimeout: time.Second, ReadTimeout: 5 * time.Second,
 		MaxOpenConns: 4, MaxIdleConns: 2, ConnMaxLifetime: 5 * time.Minute,
 	}
 	if path := get("CLICKHOUSE_CA_FILE"); path != "" && !cfg.ClickHouseTLS {

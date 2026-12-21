@@ -54,7 +54,7 @@ func TestQueryFailures(t *testing.T) {
 			calls := 0
 			repo, err := New(queryConn{query: func(qctx context.Context) (driver.Rows, error) {
 				calls++
-				if d, ok := qctx.Deadline(); !ok || time.Until(d) > 2*time.Second {
+				if d, ok := qctx.Deadline(); !ok || time.Until(d) > 5*time.Second {
 					t.Error("missing query budget")
 				}
 				if name == "query" {
@@ -141,11 +141,11 @@ func TestReadStopsOnFailure(t *testing.T) {
 }
 
 func TestQueryDeadline(t *testing.T) {
-	for _, budget := range []time.Duration{2 * time.Second, 50 * time.Millisecond} {
+	for _, budget := range []time.Duration{5 * time.Second, 50 * time.Millisecond} {
 		t.Run(budget.String(), func(t *testing.T) {
 			synctest.Test(t, func(t *testing.T) {
 				ctx := t.Context()
-				if budget < 2*time.Second {
+				if budget < 5*time.Second {
 					var cancel context.CancelFunc
 					ctx, cancel = context.WithTimeout(ctx, budget)
 					defer cancel()

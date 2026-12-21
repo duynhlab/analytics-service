@@ -129,7 +129,7 @@ func TestServiceFreshnessAndCancellation(t *testing.T) {
 	}
 	r.heartbeats = beats(now.Add(-299 * time.Second))
 	r.read = func(ctx context.Context) {
-		if d, ok := ctx.Deadline(); !ok || time.Until(d) > 5*time.Second {
+		if d, ok := ctx.Deadline(); !ok || time.Until(d) > 10*time.Second {
 			t.Error("missing request limit")
 		}
 		now = now.Add(2 * time.Second)

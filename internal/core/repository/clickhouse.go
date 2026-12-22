@@ -60,7 +60,7 @@ func (r *ClickHouse) query(ctx context.Context, name, sql string, params clickho
 		semconv.DBNamespace("analytics"), semconv.DBQuerySummary(querySummary(name)),
 	}
 	ctx, span := otel.Tracer("github.com/duynhlab/analytics-service/internal/core/repository").Start(ctx, querySummary(name), trace.WithSpanKind(trace.SpanKindClient), trace.WithAttributes(attrs...))
-	ctx, cancel := context.WithTimeout(ctx, 2*time.Second)
+	ctx, cancel := context.WithTimeout(ctx, 5*time.Second)
 	defer cancel()
 	defer func() {
 		if err != nil {
@@ -81,7 +81,7 @@ func (r *ClickHouse) query(ctx context.Context, name, sql string, params clickho
 		span.End()
 	}()
 	ctx = clickhouse.Context(ctx, clickhouse.WithSpan(span.SpanContext()), clickhouse.WithParameters(params), clickhouse.WithSettings(clickhouse.Settings{
-		"max_execution_time": 2, "max_memory_usage": 536870912, "max_threads": 2,
+		"max_execution_time": 5, "max_memory_usage": 536870912, "max_threads": 2,
 		"max_result_rows": 1000, "result_overflow_mode": "throw", "timeout_overflow_mode": "throw", "join_use_nulls": 1,
 	}))
 	if ctx.Err() != nil {

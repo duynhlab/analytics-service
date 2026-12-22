@@ -132,7 +132,7 @@ func (s *freshnessSampler) run(ctx context.Context) {
 }
 
 func (s *freshnessSampler) sample(ctx context.Context) {
-	ctx, cancel := context.WithTimeout(ctx, 2*time.Second)
+	ctx, cancel := context.WithTimeout(ctx, 5*time.Second)
 	defer cancel()
 	rows, err := s.reader.Heartbeats(ctx)
 	now := s.now()

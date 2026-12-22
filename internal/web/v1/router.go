@@ -36,7 +36,7 @@ func New(service OverviewService, verifier *authmw.Verifier, logger *slog.Logger
 	})
 	protected := router.Group("/analytics/v1/protected", func(c *gin.Context) {
 		c.Header("Cache-Control", "no-store")
-		ctx, cancel := context.WithTimeout(c.Request.Context(), 5*time.Second)
+		ctx, cancel := context.WithTimeout(c.Request.Context(), 10*time.Second)
 		defer cancel()
 		c.Request = c.Request.WithContext(ctx)
 		c.Next()

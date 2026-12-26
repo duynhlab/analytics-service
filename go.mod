@@ -4,7 +4,7 @@ go 1.27.5
 
 require (
 	github.com/ClickHouse/ch-go v0.76.0
-	github.com/ClickHouse/clickhouse-go/v2 v2.52.0
+	github.com/ClickHouse/clickhouse-go/v2 v2.53.0
 	github.com/duynhlab/pkg/authmw v0.39.0
 	github.com/duynhlab/pkg/httpmw v0.5.0
 	github.com/duynhlab/pkg/httpx v0.38.0
